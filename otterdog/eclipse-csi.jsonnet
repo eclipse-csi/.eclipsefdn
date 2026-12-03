@@ -36,7 +36,7 @@ orgs.newOrg('technology.csi', 'eclipse-csi') {
   },
   secrets+: [
     orgs.newOrgSecret('GITLAB_API_TOKEN') {
-      value: "pass:bots/technology.csi/gitlab.eclipse.org/api-token",
+      value: 'pass:bots/technology.csi/gitlab.eclipse.org/api-token',
     },
     orgs.newOrgSecret('GPG_KEY_ID') {
       value: 'pass:bots/technology.csi/gpg/key_id',
