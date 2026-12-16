@@ -351,6 +351,28 @@ orgs.newOrg('technology.csi', 'eclipse-csi') {
         'advisory',
         'vdp',
       ],
+      rulesets: [
+        customRuleset('main') {
+          bypass_actors+: [
+            '@eclipse-csi/technology-csi-committers:pull_request',
+          ],
+          required_status_checks+: {
+            status_checks+: [
+              'Tests',
+              'Django checks',
+              'Type check (mypy + django-stubs)',
+              'Helm chart (lint + render + kubeconform)',
+              'Dependency audit (pip-audit)',
+              'zizmor (workflow audit)',
+            ],
+          },
+          copilot_code_review: orgs.newCopilotCodeReview() {
+            review_draft_pull_requests: true,
+            review_on_push: true,
+          },
+        },
+        protectTags(),
+      ],
     },
     orgs.newRepo('sealform') {
       description: 'Eclipse CSI Sealform: manage a SignPath organization as code.',
