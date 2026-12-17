@@ -202,6 +202,16 @@ orgs.newOrg('technology.csi', 'eclipse-csi') {
         },
         protectTags(),
       ],
+      actions_policies: [
+        orgs.newRepoActionsPolicy('docs-preview') {
+          include_workflows: [
+            '.github/workflows/docs-preview.yml',
+          ],
+          allowed_events: [
+            'pull_request_target',
+          ],
+        },
+      ],
     },
     orgs.newRepo('otterdog-website-preview') {
       description: 'Previews of the documentation of the pull requests of eclipse-csi/otterdog',
