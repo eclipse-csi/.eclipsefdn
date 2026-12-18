@@ -337,6 +337,9 @@ orgs.newOrg('technology.csi', 'eclipse-csi') {
         },
         protectTags(),
       ],
+      workflows+: {
+        sha_pinning_required: true,
+      },
     },
     orgs.newRepo('skills') {
       description: 'Eclipse CSI Agentic AI Skills',
@@ -398,6 +401,9 @@ orgs.newOrg('technology.csi', 'eclipse-csi') {
         'codesigning',
         'github-action',
       ],
+      workflows+: {
+        sha_pinning_required: true,
+      },
     },
   ],
 }
